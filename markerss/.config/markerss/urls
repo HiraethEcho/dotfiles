@@ -4,7 +4,7 @@ https://plink.anyfeeder.com/gcores "机核" stream !lazy
 http://solidot.org/index.rss "奇客" stream !favourite
 https://www.douban.com/feed/review/book "豆瓣书评" stream !lazy
 http://feed.appinn.com/ "小众软件" stream #software !favourite
-https://rss.arxiv.org/rss/math.AG "arxiv AG" paper #math !lazy
+https://rss.arxiv.org/rss/math.AG "arxiv AG" paper #math
 https://hexagonmath.org/rss/math.AG "Hexagon — math.AG — Algebraic Geometry" paper #math !lazy
 https://www.nature.com/nature.rss "Nature" paper !lazy
 https://frenzymath.com/rss.xml "Frenzy" #math
@@ -34,7 +34,7 @@ https://stephenleng.com/cn/feed "心的道理" blog !favourite
 https://wiwi.blog/blog/rss.xml "Wiwi.Blog Blog" blog
 https://jaron.tw/blog/rss.xml "Jaron Writes." blog
 https://terrytao.wordpress.com/feed/ "What's new" blog #math !favourite
-https://docs.keinmal.top/index.xml "docs" blog #mine !lazy
-https://memex.keinmal.top/index.xml "memex" blog #mine !lazy
 https://kt3k.github.io/changelog/leanprover/lean4/daily.rss "leanprover/lean4 · Daily" stream #math !favourite
 https://everen.blog/blog/rss.xml "Everen个人小站" blog
+https://xice.cx/rss.xml "Chongxiの咖啡屋" blog
+https://thinkinlife.org/feed/ "人生随笔" blog
