@@ -16,7 +16,7 @@ https://www.archlinuxcn.org/feed/ "ArchCN News" dev #arch
 https://archlinux.org/feeds/packages/x86_64/ "Arch repo" dev #arch
 https://aur.archlinux.org/rss "AUR" dev #arch
 https://sliun.com/feed/ "理论派" blog
-https://immarcus.com/blog/rss.xml "I'm Marcus Blog" blog !favourite
+https://immarcus.com/blog/rss.xml "I'm Marcus Blog" blog
 https://blog.xiaket.org/feed.xml "年华转瞬" blog !favourite
 https://pathos.page/feed.xml "揆机"
 https://hutusi.com/feed.xml "胡涂说" blog
@@ -30,7 +30,7 @@ https://goldenriver.site/index.xml "金色河流" blog
 https://emptystack.top/atom.xml "空栈顶" blog
 https://xkcd.com/rss.xml "xkcd.com" blog !lazy
 https://eyu.at/index.xml "鹅玉" blog !favourite
-https://stephenleng.com/cn/feed "心的道理" blog !favourite
+https://stephenleng.com/cn/feed "心的道理" blog
 https://wiwi.blog/blog/rss.xml "Wiwi.Blog Blog" blog
 https://jaron.tw/blog/rss.xml "Jaron Writes." blog
 https://terrytao.wordpress.com/feed/ "What's new" blog #math !favourite
