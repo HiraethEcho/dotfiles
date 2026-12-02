@@ -1,5 +1,7 @@
 {
   "registry-mirrors": [
-    "https://registry.cn-beijing.aliyuncs.com"
+    "https://docker.1ms.run",
+    "https://docker.m.daocloud.io",
+    "https://ccr.ccs.tencentyun.com"
   ]
 }
