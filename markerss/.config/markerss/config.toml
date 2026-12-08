@@ -22,7 +22,7 @@ nav_presets = [
 ]
 background = "light"
 theme = "nord.toml"
-foldlevel = 0
+foldlevel = 1
 sort = ["time","title"]
 # reading_width = 80
 
