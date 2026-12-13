@@ -1,0 +1,14 @@
+#!/bin/sh
+# ChatGPT 启动包装器
+# 1) Chromium 渲染进程走 7897（由 chatgpt-flags.conf 提供 --proxy-server）
+# 2) codex (Rust) 子进程读环境变量走 7897，这是 --proxy-server 覆盖不到的部分
+export HTTP_PROXY=http://127.0.0.1:7897
+export HTTPS_PROXY=http://127.0.0.1:7897
+export ALL_PROXY=http://127.0.0.1:7897
+export http_proxy=http://127.0.0.1:7897
+export https_proxy=http://127.0.0.1:7897
+export all_proxy=http://127.0.0.1:7897
+# 本机地址直连，保证 OAuth 回调 127.0.0.1:1455 不被代理
+export NO_PROXY=localhost,127.0.0.1,::1
+export no_proxy=localhost,127.0.0.1,::1
+exec /usr/sbin/chatgpt "$@"

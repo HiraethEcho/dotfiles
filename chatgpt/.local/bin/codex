@@ -1,0 +1,14 @@
+#!/bin/sh
+# Codex TUI proxy wrapper -> clashtui mihomo mixed-port 7897 (no TUN).
+# Real binary: Codex CLI bundled with ChatGPT.
+# To switch to FlClash, change 7897 to 7890.
+
+PROXY_PORT="${CODEX_PROXY_PORT:-7897}"
+
+export HTTP_PROXY="http://127.0.0.1:${PROXY_PORT}"
+export HTTPS_PROXY="http://127.0.0.1:${PROXY_PORT}"
+export ALL_PROXY="http://127.0.0.1:${PROXY_PORT}"
+export NO_PROXY="localhost,127.0.0.1,::1"
+export no_proxy="localhost,127.0.0.1,::1"
+
+exec /usr/lib/chatgpt/resources/codex "$@"
