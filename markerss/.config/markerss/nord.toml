@@ -1,8 +1,10 @@
 # markerss theme — Nord (dark + light in one file)
 # Truecolor (#rrggbb). Select mode via `background = "dark"|"light"` in config.toml.
-# Keys per section: bg focused selected top accent dim h1 h2 h3 code link quote
+# Keys per section: background foreground selected_foreground focused selected top accent dim h1 h2 h3 code link quote
 
 [light]
+foreground = "#2E3440"
+selected_foreground = "#1F2430"
 background = "#d8dAf0"
 accent = "#5E81AC"
 dim = "#909090"
@@ -17,6 +19,8 @@ link = "#4C868A"
 quote = "#5E81AC"
 
 [dark]
+foreground = "#D8DEE9"
+selected_foreground = "#ECEFF4"
 background = "#2E3440"
 accent = "#88C0D0"
 dim = "#ACA6AA"
