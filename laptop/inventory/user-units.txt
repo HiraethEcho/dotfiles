@@ -1,0 +1,12 @@
+clashtui_mihomo.service
+gnome-keyring-daemon.socket
+mechrevo-hotkey-osd.service
+mpd.service
+p11-kit-server.socket
+pipewire-pulse.service
+pipewire-pulse.socket
+pipewire.service
+pipewire.socket
+pwctl-chain@pmix-headphones.service
+pwctl-chain@psou-everything.service
+wireplumber.service
