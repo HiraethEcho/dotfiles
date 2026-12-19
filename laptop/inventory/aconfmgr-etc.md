@@ -18,7 +18,7 @@
 | 启动镜像 | `mkinitcpio.conf`、`mkinitcpio.d/linux.preset` | 显式载入 `btrfs`；使用 systemd hooks。`linux` 预设只列 `default`，输出 `/boot/initramfs-linux.img`。 |
 | 交换区 | `systemd/zram-generator.conf` | `min(ram / 10, 2048)`，优先级 `100`。磁盘 swapfile 来自实际 `/etc/fstab`，不在此副本目录中。 |
 | 电源与关机 | `systemd/logind.conf`、`systemd/system.conf` | `HandleLidSwitchExternalPower=ignore` 指定外接电源时的合盖策略；`DefaultTimeoutStopSec=5s` 设置系统服务默认停止超时。单个服务可覆盖该默认值。 |
-| 星耀 14 音频 | `modprobe.d/hda-jack-retask.conf`、`wireplumber/wireplumber.conf.d/50-xingyao-e004-system.conf` | 旧方案副本，不恢复到 `/etc`。当前方案以[星耀 14 音频笔记](xingyao-audio-power.md)的两份用户级 WirePlumber 规则和 `0x1b` 引脚设置为准。 |
+| 星耀 14 音频 | `modprobe.d/hda-jack-retask.conf`、`wireplumber/wireplumber.conf.d/50-xingyao-e004-system.conf` | 历史清单。按[当前音频说明](../audio/README.md)部署配套的 HDA 补丁和用户配置，跳过旧系统级 WirePlumber 规则。 |
 | 显存管理 | `modprobe.d/ttm.conf` | `options ttm pages_limit=6291456`。 |
 | 键盘与触控板 | `keyd/default.conf`、`X11/xorg.conf.d/30-touchpad.conf` | Caps Lock 轻按为 Esc，作为修饰键时为 Ctrl；X11 的 libinput 启用轻触点击。niri 使用另一份触控板配置。 |
 | 登录与 shell | `ly/save.txt`、`shells`、`zsh/zshenv` | 分别是 Ly 保存的状态、可用登录 shell 列表和全局 Zsh 入口；后者把 `ZDOTDIR` 指向 `$HOME/.config/zsh`。 |

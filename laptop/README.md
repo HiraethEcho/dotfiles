@@ -1,6 +1,6 @@
 # 星耀 14 · Arch Linux 新机复现清单
 
-先复现磁盘角色与挂载点，再恢复系统配置、软件包和用户会话。**本目录是配置清单，不是备份**。`~/.local/bin/` 的来源是 `~/dotfiles/`，无需另行备份。Snapper 策略需单独准备；本机的 ALC256 外放修正不需要旧的自定义音频固件。
+先复现磁盘角色与挂载点，再恢复系统配置、软件包和用户会话。**本目录是配置清单，不是备份**。`~/.local/bin/` 的来源是 `~/dotfiles/`，无需另行备份。Snapper 策略需单独准备；本机 ALC256 的启动补丁和用户配置见 [audio/](audio/README.md)。
 
 ## 1. 启动与磁盘
 
@@ -68,16 +68,16 @@ Arch 盘使用单设备 Btrfs：数据 `single`，元数据和系统块 `DUP`。
 
 ## 5. 服务与星耀 14 专用配置
 
-[扬声器和有线耳机手动切换](inventory/xingyao-audio.md)（当前方案）记录 ACP 双声道路由、Noctalia 虚拟输出、Wiremix 快捷键和新机复现步骤。[方案对照与试验记录](inventory/xingyao-audio.md#方案对照与试验记录)涵盖插孔检测、UCM、Everything 和四声道分流。
+[扬声器和有线耳机手动切换](audio/README.md)（当前方案）记录 ACP 双声道路由、Noctalia 虚拟输出、Wiremix 快捷键和新机复现步骤。[方案对照与试验记录](audio/history.md)涵盖插孔检测、UCM、Everything 和四声道分流。
 
-[星耀 14 板载音频与性能模式](inventory/xingyao-audio-power.md)：旧版原始 HDA 配置、麦克风排查、`Fn+X` 硬件切档与 niri 通知的复现配置。
+[星耀 14 性能模式](inventory/xingyao-power.md)记录`Fn+X` 硬件切档与 niri 通知的复现配置。
 
 [系统启用项](inventory/system-units.txt)和[用户启用项](inventory/user-units.txt)分开保存。清单描述原机配置，不是批量启用脚本。用户服务从 `~/.config/systemd/user/` 迁移；若用户名不同，重新建立启用链接，不照搬指向 `/home/revo` 的绝对链接。
 
 | 范围 | 复现条件 |
 |---|---|
 | 网络与外围设备 | `iwd` 负责 Wi-Fi，`dhcpcd` 分配地址。蓝牙用 `bluetooth`，打印用 CUPS，时间同步用 `systemd-timesyncd`。原机启用 `sshd`；新机仅在需要远程登录时开放 |
-| 音频 | 用户级 PipeWire、pipewire-pulse、WirePlumber，使用原始 HDA 输出（`On`）。用户规则只禁止板载播放节点空闲挂起；虚拟滤镜链不是外放修复的前提。 |
-| 星耀 14 声卡与热键 | ALC256 的第二组扬声器需将 `0x1b` 设为输出并解除静音；目前为临时修正，见上方机型笔记。`mechrevo-hotkey-osd.service` 调用 `~/.local/bin/mechrevo-hotkey-monitor.sh`。 |
+| 音频 | HDA 启动补丁启用低音扬声器，WirePlumber 根据默认虚拟输出切换 ACP 端口。 |
+| 星耀 14 热键 | `mechrevo-hotkey-osd.service` 调用 `~/.local/bin/mechrevo-hotkey-monitor.sh`。 |
 | 代理与音乐 | 用户代理为 `clashtui_mihomo.service`。独立的系统级 `flclash-helper.service` 需要 `/usr/lib/flclash/FlClashHelperService`，不使用 FlClash 时无需启用。原机系统和用户两级都启用了 MPD；不要让两个实例争用同一端口或音频设备 |
 | 快照启动菜单 | `grub-btrfsd.service` 监视 `/.snapshots`。要复现自动更新 GRUB 快照菜单的功能，需另装 `inotify-tools` 提供 `inotifywait`；Snapper 创建快照本身不依赖这个守护进程 |

@@ -1,0 +1,132 @@
+# Mod is Alt. Super is the Windows key.
+[keybinds]
+
+# terminal
+"Mod+Return" = { action = "spawn pawclient || paw", repeat = false }
+"Alt+Shift+Return" = { action = "spawn footclient", repeat = false }
+"Super+Return" = { action = "spawn kitty", repeat = false }
+"Super+Shift+Return" = { action = "spawn alacritty", repeat = false }
+# rofi
+"Super+A" = { action = "spawn rofi_allapps", repeat = false }
+"Mod+Space" = { action = "spawn rofi_quickapps", repeat = false }
+"Super+R" = { action = "spawn rofi -show run", repeat = false }
+"Super+X" = { action = "spawn rofi_winx", repeat = false }
+# noctalia
+"Super" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Super+I" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+B" = { action = "spawn noctalia msg bar-toggle", repeat = false }
+"Mod+Shift+B" = { action = "spawn noctalia msg dock-toggle", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+# app
+"Super+E" = { action = "spawn pcmanfm", repeat = false }
+"Super+O" = { action = "spawn obsidian", repeat = false }
+"Super+Z" = { action = "spawn zotero", repeat = false }
+"Super+W" = { action = "spawn brave-origin", repeat = false }
+"Super+N" = { action = "spawn neovide", repeat = false }
+# "Ctrl+Shift+Escape" = { action = "spawn foot -e btop", repeat = false }
+
+"Super+Ctrl+L" = { action = "dpms-off", repeat = false }
+
+"Mod+Escape" = { action = "window-close", repeat = false }
+"Mod+Shift+Q" = { action = "session-quit", repeat = false }
+"Super+Slash" = { action = "cheatsheet-toggle", repeat = false }
+"Super+Space" = { action = "spawn case \"$(umbriel config get input.touchpad.enabled)\" in true) umbriel config set input.touchpad.enabled false ;; false) umbriel config set input.touchpad.enabled true ;; esac", repeat = false }
+
+# Focus and movement
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-or-workspace-down"
+"Mod+Up" = "window-focus-or-workspace-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+L" = "window-focus-right"
+
+"Super+Left" = "column-move-left"
+"Super+Down" = "window-move-down"
+"Super+Up" = "window-move-up"
+"Super+Right" = "column-move-right"
+"Super+H" = "window-move-left"
+"Super+J" = "window-move-or-workspace-down"
+"Super+K" = "window-move-or-workspace-up"
+"Super+L" = "window-move-right"
+
+"Mod+C" = "column-center"
+"Mod+Shift+J" = "workspace-next"
+"Mod+Shift+K" = "workspace-previous"
+
+# output
+"Mod+Comma" = "output-focus-left"
+"Mod+Period" = "output-focus-right"
+"Super+Comma" = "window-move-to-output-left"
+"Super+Period" = "window-move-to-output-right"
+"Super+Shift+Comma" = "workspace-move-to-output-left"
+"Super+Shift+Period" = "workspace-move-to-output-right"
+
+# Set the focused workspace's layout.
+"Super+M" = { action = "workspace-set-layout master", repeat = false }
+"Super+D" = { action = "workspace-set-layout dwindle", repeat = false }
+"Super+P" = { action = "workspace-set-layout scrolling", repeat = false }
+"Super+S" = { action = "workspace-set-layout stacking", repeat = false }
+
+"Super+T" = { action = "column-toggle-tabbed", repeat = false }
+"Alt+Tab" = { action = "column-focus-tab-next", repeat = false }
+"Alt+Shift+Tab" = { action = "column-focus-tab-previous", repeat = false }
+
+# DWM tile: Alt+[ adds a master, Alt+] removes one.
+"Mod+BracketLeft" = "layout-master-count-increase"
+"Mod+BracketRight" = "layout-master-count-decrease"
+
+# float
+"Mod+Tab" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+Shift+Space" = { action = "window-toggle-floating", repeat = false }
+
+# size
+"Super+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent 0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent 0.1"
+"Mod+Slash" = "window-cycle-primary-extent"
+"Mod+Shift+Slash" = "window-cycle-secondary-extent"
+
+"Super+Tab" = { action = "overview-toggle", repeat = false }
+
+# Workspace positions on the current output
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+Q" = "workspace-switch --index 1"
+"Mod+W" = "workspace-switch --index 2"
+"Mod+E" = "workspace-switch --index 3"
+"Mod+R" = "workspace-switch --index 4"
+"Mod+T" = "workspace-switch --index 5"
+
+"Mod+Shift+1" = "window-move-to-workspace-silent --index 1"
+"Mod+Shift+2" = "window-move-to-workspace-silent --index 2"
+"Mod+Shift+3" = "window-move-to-workspace-silent --index 3"
+"Mod+Shift+4" = "window-move-to-workspace-silent --index 4"
+"Mod+Shift+5" = "window-move-to-workspace-silent --index 5"
+"Mod+A" = "window-move-to-workspace-silent --index 1"
+"Mod+S" = "window-move-to-workspace-silent --index 2"
+"Mod+D" = "window-move-to-workspace-silent --index 3"
+"Mod+F" = "window-move-to-workspace-silent --index 4"
+"Mod+G" = "window-move-to-workspace-silent --index 5"
+
+# scratchpad
+"Super+Grave" = { action = "scratchpad-toggle terminal", repeat = false }
+"Super+Shift+Grave" = { action = "window-move-to-scratchpad terminal", repeat = false }
+"Super+Ctrl+Grave" = { action = "window-restore-from-scratchpad terminal", repeat = false }
+
+# Media
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
