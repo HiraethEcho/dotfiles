@@ -25,7 +25,7 @@
 "Super+N" = { action = "spawn neovide", repeat = false }
 # "Ctrl+Shift+Escape" = { action = "spawn foot -e btop", repeat = false }
 
-"Super+Ctrl+L" = { action = "dpms-off", repeat = false }
+"Super+Shift+L" = { action = "spawn noctalia msg session lock", repeat = false }
 
 "Mod+Escape" = { action = "window-close", repeat = false }
 "Mod+Shift+Q" = { action = "session-quit", repeat = false }
@@ -52,6 +52,7 @@
 "Super+L" = "window-move-right"
 
 "Mod+C" = "column-center"
+"Mod+Shift+C" = "window-center"
 "Mod+Shift+J" = "workspace-next"
 "Mod+Shift+K" = "workspace-previous"
 
@@ -78,10 +79,12 @@
 "Mod+BracketRight" = "layout-master-count-decrease"
 
 # float
-"Mod+Tab" = { action = "window-focus-switch-floating", repeat = false }
+# "Mod+Tab" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+Shift+Space" = { action = "window-toggle-floating", repeat = false }
 
 # size
+# "Super+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"F11" = { action = "window-toggle-fullscreen", repeat = false }
 "Super+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Minus" = "window-modify-primary-extent -0.1"
 "Mod+Equal" = "window-modify-primary-extent 0.1"
@@ -90,7 +93,8 @@
 "Mod+Slash" = "window-cycle-primary-extent"
 "Mod+Shift+Slash" = "window-cycle-secondary-extent"
 
-"Super+Tab" = { action = "overview-toggle", repeat = false }
+# "Super+Tab" = { action = "overview-toggle", repeat = false }
+"Super+Tab" = { action = "overview-toggle spread", repeat = false }
 
 # Workspace positions on the current output
 "Mod+1" = "workspace-switch --index 1"

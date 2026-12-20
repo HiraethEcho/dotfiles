@@ -10,27 +10,3 @@ scale = 1.0
 [output.HDMI-A-1]
 mode = "1920x1080@60"
 scale = 1.0
-
-[[workspace]]
-name = "home"
-home_output = "DP-2"
-order = 1
-persistent = true
-
-[[workspace]]
-name = "info"
-home_output = "DP-2"
-order = 2
-persistent = true
-
-[[workspace]]
-name = "term"
-home_output = "DP-2"
-order = 3
-persistent = true
-
-[[workspace]]
-name = "apps"
-home_output = "DP-2"
-order = 4
-persistent = true

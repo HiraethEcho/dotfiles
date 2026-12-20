@@ -1,0 +1,8 @@
+[[scratchpad]]
+name = "terminal"
+layout.mode = "master"
+spawn_when_empty = "kitty --class umbriel-scratchpad"
+
+[[window_rule]]
+match.app_id = "^umbriel-scratchpad$"
+default_scratchpad = "terminal"

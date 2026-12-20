@@ -1,0 +1,27 @@
+[[workspace]]
+name = "home"
+layout.mode = "scrolling"
+home_output = "DP-2"
+order = 1
+persistent = true
+
+[[workspace]]
+name = "info"
+layout.mode = "scrolling"
+home_output = "DP-2"
+order = 2
+persistent = true
+
+[[workspace]]
+name = "term"
+layout.mode = "dwindle"
+home_output = "DP-2"
+order = 3
+persistent = true
+
+[[workspace]]
+name = "apps"
+layout.mode = "dwindle"
+home_output = "DP-2"
+order = 4
+persistent = true

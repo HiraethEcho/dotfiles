@@ -1,13 +1,13 @@
 # MiniCPM5 on the XINGYAO 14
 
-Use OpenBMB’s [MiniCPM5-15B-A2.5B Q8_0 GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) for math with thinking enabled. The optional [DSpark draft model](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF) proposes tokens for the main model to verify. Both files are already linked under `/mnt/extra/models` on this laptop. For a fresh Arch installation, start with [installation](#installation).
+Use OpenBMB’s [MiniCPM5-15B-A2.5B Q8_0 GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) for math with thinking enabled. The optional [DSpark draft model](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF) proposes tokens for the main model to verify. Both files are already linked under `/mnt/extra/models/gguf` on this laptop. For a fresh Arch installation, start with [installation](#installation).
 
 ## Run locally
 
 Run in a host terminal with access to the Radeon 880M. Start with one conversation and a 128K context. This is a tuning target for the 32 GB laptop. If loading fails, try `-c 65536`.
 
 ```sh
-cd /mnt/extra/models && llama-server \
+cd /mnt/extra/models/gguf && llama-server \
   -m MiniCPM5-15B-A2.5B-Q8_0.gguf -a MiniCPM5 \
   -md MiniCPM5-15B-A2.5B-DSpark.gguf \
   --spec-type draft-dspark --spec-draft-n-max 3 -ngld 99 \
@@ -58,9 +58,9 @@ The following Bash/Zsh function pins the revisions already cached on this machin
 fetch_minicpm5() {
   local repo="$1" rev="$2" file="$3" hub=/mnt/extra/hf/hub target link
   mountpoint -q /mnt/extra || return 1
-  mkdir -p "$hub" /mnt/extra/models || return 1
+  mkdir -p "$hub" /mnt/extra/models/gguf || return 1
   target="$hub/models--openbmb--$repo/snapshots/$rev/$file"
-  link="/mnt/extra/models/$file"
+  link="/mnt/extra/models/gguf/$file"
   if [ ! -s "$target" ]; then
     HF_HOME=/mnt/extra/hf hf download "openbmb/$repo" "$file" \
       --revision "$rev" --cache-dir "$hub" || return 1
