@@ -1,32 +1,37 @@
 # Strata on the XINGYAO 14
 
-This Arch Linux laptop has an AMD Ryzen AI 9 H 365 with a Radeon 880M (`gfx1150`). The working setup serves **Qwen3.6-35B-A3B UD-Q4_K_XL** at **8,192 tokens** through Strata's HIP engine. The 22.9 GB GGUF is already downloaded under `/mnt/extra/strata/data/models/qwen36-UD-Q4_K_XL/`.
+Arch Linux · Ryzen AI 9 H 365 · Radeon 880M (`gfx1150`) · Qwen3.6-35B-A3B UD-Q4_K_XL and Qwen4-35B-A3B UD-IQ3_XXS.
 
-For a fresh Arch install, follow [Install Strata and download the model](#install-strata-and-download-the-model) first.
+To run the same GGUF without Strata, see [llama.cpp benchmarks and launch commands](benchmarks.md).
 
 ## Start and stop
 
-Run from the regular Arch shell, including a Herdr pane with access to the GPU and model disk.
+For a new installation, see [Arch setup](#arch-setup). Choose one saved preset from a host shell:
 
 ```sh
-~/.local/bin/strata launch --backend amd --family qwen36 \
-  --model UD-Q4_K_XL --context 8192 --vision off --parallel 1 \
-  --data-dir /mnt/extra/strata/data --access local --no-tui --yes
+# Qwen4, locally compiled HIP engine, 32K
+strata launch --preset 'UD-IQ3_XXS 32K' --no-tui
+
+# Qwen3.6, AUR HIP engine, 8K
+strata launch --preset qwen --no-tui
 ```
 
-Wait for `Ready: http://127.0.0.1:8080`. Subsequent starts reuse the GGUF. To preview the launch, append `--plan`. To replace a running Strata launch with different options, append `--restart`.
-
-To save the launch as a preset, append `--save-preset qwen-local` when starting it. Once saved, use:
+Open [Strata chat](http://127.0.0.1:8080/) once ready. Stop any other server on port 8080 first. Use `strata launch` for the interactive menu.
 
 ```sh
-~/.local/bin/strata launch --preset qwen-local --no-tui
+strata launch --list-presets
+strata launch --status
+strata launch --stop
 ```
 
-To stop the server and release its model memory:
+A successful `--plan` confirms model discovery, not memory fit. To start Qwen3.6 without a preset for the 8K Pi example below:
 
 ```sh
-~/.local/bin/strata launch --stop
+strata launch --backend amd --family qwen36 --model UD-Q4_K_XL \
+  --context 8192 --vision off --parallel 1 --access local --no-tui
 ```
+
+Append `--plan` to preview either launch without changes. Append `--save-preset qwen-8k` to the 8K launch to save it separately. After that, use `strata launch --preset qwen-8k --no-tui`.
 
 ## Test without an agent
 
@@ -46,7 +51,7 @@ curl -fsS http://127.0.0.1:8080/v1/chat/completions \
   }'
 ```
 
-`/v1/models` should report the model as `loaded` with `context_length: 8192`. The chat response contains the answer under `choices[0].message.content`.
+`/v1/models` should report the model as `loaded` with the active context length (`8192` for the 8K command). The chat response contains the answer under `choices[0].message.content`.
 
 ## Use with Pi
 
@@ -87,83 +92,83 @@ To rebuild the provider entry, merge the following into `models.json`. Open a ne
 
 If Pi reports `request exceeds the context window`, check the actual server limit with `/v1/models`. Pi's `contextWindow` must match. The original 4K launch rejected a 5,177-token Pi prompt. The 8K launch accepted a 5,214-token API test. If an 8K session fills up, start a fresh Pi session or reduce the history and tool output.
 
-## Install Strata and download the model
+## Arch setup
 
-| Path | Role |
-| --- | --- |
-| `/usr/bin/strata` | System engine from the `strata-rocm` AUR package. Bare invocation enters the low-level generator and asks for token IDs. |
-| `/usr/bin/strata-device` | GPU probe from the same package. `--list-devices` should show the Radeon 880M and `gfx1150`. |
-| `~/.local/bin/strata` | Upstream Strata Terminal launcher. It downloads models, manages runtime components, and exposes `launch`. |
-
-The verified engine was `strata-rocm 0.1.75.0-1`. The live process used a byte-identical registered copy and loaded HIP, hipBLAS and rocBLAS from `/opt/rocm/lib`. Use the per-user upstream launcher to keep the system AUR engine installed. The AUR `strata-terminal-bin` listing checked during setup declared a conflict with `strata-rocm`.
-
-### 1. Install the AMD engine
-
-On a fresh Arch install with `paru` available, install the [AUR ROCm engine](https://aur.archlinux.org/packages/strata-rocm) as your regular user. Its dependencies pull in the HIP runtime, hipBLAS and rocBLAS. The AUR build uses ROCm device detection to choose a GPU target.
+Install [Strata Terminal](https://github.com/Niko1221/Strata#readme) with the upstream Linux installer. Install the [ROCm engine](https://aur.archlinux.org/packages/strata-engine-rocm) through the AUR as your regular user:
 
 ```sh
-paru -S strata-rocm
-/usr/bin/strata-device --list-devices
+paru -S strata-engine-rocm
 ```
 
-Expect `AMD Radeon 880M Graphics` and `arch gfx1150`. If installation reports that it fell back to `gfx1100`, inspect the GPU from the regular host shell and rebuild for the 880M with `STRATA_HIP_ARCHS=gfx1150 paru -S --rebuild strata-rocm`. An isolated shell can hide `/dev/kfd` and the GPU render node even when the driver works on the host.
+The launcher is `~/.local/bin/strata`. The package provides the engine and its component manifest under `/usr/lib/strata/components/engine/`. Do **not** run the legacy `setup-strata.sh`: it targets a different package layout and writes Pi defaults. No manual engine registration or copied binary is needed.
 
-### 2. Prepare the model directory
+### Select the system engine
 
-Verify that `/mnt/extra` is a mounted filesystem before creating the model directory. See the [laptop disk layout](../README.md#1-启动与磁盘) for the Arch mount.
+Use the default per-user component directory. Link only `engine/` to the AUR package so `.updates/` and `shapes/` stay writable. On first setup, check that `engine/` does not already exist:
+
+```sh
+mkdir -p ~/.local/share/strata/components
+ln -sT /usr/lib/strata/components/engine ~/.local/share/strata/components/engine
+```
+
+`~/.config/zsh/dev.zsh` uses `unset STRATA_COMPONENTS_DIR` to clear the old system-wide path. Verify discovery in a host shell:
+
+```sh
+source ~/.config/zsh/dev.zsh
+strata --version
+strata components engine
+strata components engines
+~/.local/share/strata/components/engine/*-hip/strata-device --list-devices
+```
+
+Expect `~/.local/share/strata/components` as the component folder, HIP and Radeon 880M (`gfx1150`). Qwen3.6 uses the linked engine. Qwen4-35B-A3B needs a separate `q4_lite` component; the link does not provide it. Check `strata launch --preset 'UD-IQ3_XXS 32K' --plan` before downloading.
+
+Discovery check: Terminal 0.2.36, AUR package 0.2.28-1, HIP engine 0.1.75.0. These version numbers refer to different components. Update the engine with the AUR package, not `strata update`. The upstream feed can report no prebuilt Ryzen AI 300 engine even when the local HIP engine is available. Do not run the launcher with sudo.
+
+### Local Qwen4 engine on gfx1150
+
+Terminal v0.2.36 found no compatible Qwen4 engine in the feed. The installed text-only build is `0.1.87` under `~/.local/share/strata/components/shapes/q4_lite/engine/0.1.87-linux-x86_64-hip/`. It uses system ROCm and does not depend on the build cache after installation. The AUR engine remains separate. A message about **no newer engine** is fine if Strata says it uses the installed engine.
+
+Verified `UD-IQ3_XXS 32K` with MTP: `/v1/models` reported `qwen4-35b-a3b-ud-iq3_xxs` loaded at 32768 tokens. Chat returned `391` for `17 × 23`. Use that model ID instead of the Qwen3.6 ID in the API example. Log: `~/.local/state/strata/launch/ud-iq3_xxs-32k.engine.log`.
+
+Build notes: `/mnt/extra/cache/strata-src` is [v0.2.36](https://github.com/Niko1221/Strata/tree/v0.2.36) at `498e83443241`. On this Arch system without hipBLASLt, wrap **only** the `if (try_hipblaslt_bf16_out(...)) return true;` call in `engine/src/prefill/gemm.cu` inside `#if defined(STRATA_HIPBLASLT_AVAILABLE)` and `#endif`. Leave the hipBLAS fallback outside the guard.
+
+```sh
+cd /mnt/extra/cache/strata-src && cmake -S engine -B build-q4-lite -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DSTRATA_GEOMETRY=q4_lite \
+  -DSTRATA_ENABLE_CUDA=OFF -DSTRATA_ENABLE_HIP=ON \
+  -DCMAKE_HIP_ARCHITECTURES=gfx1150 -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ \
+  -DCMAKE_PREFIX_PATH=/opt/rocm -DCMAKE_DISABLE_FIND_PACKAGE_hipblaslt=ON \
+  -DCMAKE_SKIP_RPATH=ON -DSTRATA_BUILD_TESTS=OFF &&
+  cmake --build build-q4-lite --target strata strata-device -j 6
+```
+
+Compilation alone does not register a component. The verified staging copy in `build-q4-lite/q4-component/` contains `strata`, `strata-device` and `engine-component.json`. For a rebuild, regenerate file sizes and SHA-256 hashes from the final binaries. Use the AUR manifest layout with `id` and `name` set to `strata-q4-lite`, `shape` set to `q4_lite`, and the features from `package_engine.capability_words('q4_lite', 'hip')`. Verify with `engine_component.verify(engine_component.read_manifest_any(folder), full=True)` before installing. Never copy the standard Qwen3.6 engine into this directory.
+
+### Model storage
+
+The `data_dir` setting in `~/.config/strata/settings.json` points to `/mnt/extra/models/strata`. It is separate from the engine directory. Keep both subdirectories together:
+
+- `models/qwen36-UD-Q4_K_XL/` — 22.9 GB GGUF and download marker.
+- `packs/qwen36-ud-q4_k_xl/tokenizer/` — vocabulary, tokenization rules and chat template used by the server.
+
+On a fresh install, verify the mount before creating the directory:
 
 ```sh
 findmnt --mountpoint /mnt/extra &&
-  mkdir -p /mnt/extra/strata/data &&
-  test -w /mnt/extra/strata/data &&
-  df -h /mnt/extra/strata/data
+  mkdir -p /mnt/extra/models/strata &&
+  test -w /mnt/extra/models/strata &&
+  df -h /mnt/extra/models/strata
 ```
 
-The directory must be writable by your login user. The first model requires about **22.9 GB** plus space for launcher and model preparation files. Check the actual destination and free space before downloading.
-
-### 3. Install the Strata Terminal launcher
-
-If `~/.local/bin/strata` is missing, install it from the [upstream release used for this setup](https://github.com/Niko1221/Strata/releases/tag/v0.2.28). The installer downloads the per-user launcher and its support files. The model download happens at the first launch.
-
-```sh
-strata_setup_dir=$(mktemp -d)
-strata_release=https://github.com/Niko1221/Strata/releases/download/v0.2.28
-curl -fsSL "$strata_release/install.sh" -o "$strata_setup_dir/install.sh" &&
-  STRATA_FEED="$strata_release" STRATA_BIN_DIR="$HOME/.local/bin" \
-  sh "$strata_setup_dir/install.sh"
-```
-
-### 4. Register the system ROCm engine
-
-Run this after a fresh launcher install or when adopting a new AUR engine version. Stop serving first if a model is active.
-
-```sh
-strata_engine_dir=$(mktemp -d)
-ln -s /usr/bin/strata "$strata_engine_dir/strata"
-printf '%s\n' '{"backend":"hip","archs":["gfx1150"],"source":"arch-aur"}' \
-  > "$strata_engine_dir/BUILD.json"
-~/.local/bin/strata components add-build "$strata_engine_dir"
-```
-
-Registration selects the local build and copies the executable into the launcher's component store. A pacman upgrade alone updates the system executable. Run `~/.local/bin/strata components engines` to see the registered builds before switching or re-registering.
-
-### 5. Preview the download, then launch
-
-```sh
-~/.local/bin/strata launch --backend amd --family qwen36 \
-  --model UD-Q4_K_XL --context 8192 --vision off --parallel 1 \
-  --data-dir /mnt/extra/strata/data --access local --no-tui --yes --plan
-```
-
-Check that the plan names **Qwen3.6-35B-A3B UD-Q4_K_XL** and places the download under `/mnt/extra/strata/data`. Remove `--plan` to download and start serving. If the download is interrupted, rerun with the same model and data directory so Strata can resume. When the server reports **Ready**, use the [API test](#test-without-an-agent) to check that the model loaded with 8,192 tokens before opening Pi.
+Append `--data-dir /mnt/extra/models/strata --plan` to the [8K command](#start-and-stop). Check the model and download size. Remove only `--plan` to start. Allow room for the GGUF and preparation files. The existing installation finds the model without a download.
 
 ## Check GPU activity and logs
 
 ```sh
-/usr/bin/strata-device --list-devices
-findmnt -T /mnt/extra/strata/data
+findmnt -T /mnt/extra/models/strata
 cat /sys/class/drm/renderD128/device/gpu_busy_percent
-tail -f ~/.local/state/strata/launch/ud-q4_k_xl-8k.engine.log
+strata logs --follow
 ```
 
 The warm server log reported all routed experts in GPU-accessible memory, which is shared system RAM on the 880M. The fans can ramp during long replies. One sustained run showed 97% GPU utilization at 68 °C, compared with 1% at 48 °C between requests. Fan noise depends on the workload and is insufficient for comparing Strata with Ollama or llama.cpp.

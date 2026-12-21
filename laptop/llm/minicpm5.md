@@ -2,6 +2,8 @@
 
 Use OpenBMB’s [MiniCPM5-15B-A2.5B Q8_0 GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) for math with thinking enabled. The optional [DSpark draft model](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF) proposes tokens for the main model to verify. Both files are already linked under `/mnt/extra/models/gguf` on this laptop. For a fresh Arch installation, start with [installation](#installation).
 
+See [benchmarks and launch commands](benchmarks.md) for fast 1B chat and the 15B CPU + DSpark setup. The 128K example below is a separate long-context configuration.
+
 ## Run locally
 
 Run in a host terminal with access to the Radeon 880M. Start with one conversation and a 128K context. This is a tuning target for the 32 GB laptop. If loading fails, try `-c 65536`.
@@ -30,7 +32,7 @@ Once it returns `{"status":"ok"}`, open [the local chat](http://127.0.0.1:8080/)
 
 ## Installation
 
-This laptop uses the Vulkan build of llama.cpp (`llama.cpp-vulkan-bin b13146-1`), Mesa RADV and the Hugging Face CLI. With [paru](https://github.com/Morganamilo/paru) installed, run the following as your regular user. Review the AUR build instructions before accepting.
+The current installation uses `llama.cpp-rocm-bin b13146-1`. The instructions below describe the earlier Vulkan alternative (`llama.cpp-vulkan-bin b13146-1`), Mesa RADV and the Hugging Face CLI. The two llama.cpp packages conflict; skip the Vulkan installation if keeping ROCm. With [paru](https://github.com/Morganamilo/paru) installed, run the following as your regular user. Review the AUR build instructions before accepting.
 
 ```sh
 sudo pacman -Syu --needed vulkan-radeon vulkan-tools python-huggingface-hub
