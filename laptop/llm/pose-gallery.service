@@ -1,0 +1,11 @@
+[Unit]
+Description=Local AI Pose Gallery Studio
+After=comfyui.service
+ConditionPathIsMountPoint=/mnt/extra
+
+[Service]
+Type=exec
+SuccessExitStatus=143
+WorkingDirectory=/mnt/extra/opt/ai-pose-gallery-zh
+Environment=COMFYUI_URL=http://127.0.0.1:8188
+ExecStart=/usr/bin/node node_modules/vite/bin/vite.js --configLoader native --config %h/dotfiles/laptop/llm/pose-gallery.vite.mjs --host 127.0.0.1 --port 5173 --strictPort

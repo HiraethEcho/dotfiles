@@ -1,0 +1,11 @@
+[Unit]
+Description=ComfyUI for the local pose studio
+ConditionPathIsMountPoint=/mnt/extra
+ConditionPathIsDirectory=/mnt/extra/models/comfyui
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/share/comfyui
+Environment=COMFYUI_INPUT_DIR=%h/.local/share/comfyui/input
+Environment=COMFYUI_OUTPUT_DIR=%h/.local/share/comfyui/output
+ExecStart=/usr/bin/comfyui --listen 127.0.0.1 --port 8188 --user-directory %h/.local/share/comfyui/user --lowvram --preview-method none
